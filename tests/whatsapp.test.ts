@@ -50,13 +50,12 @@ describe("buildRegistrationMessage", () => {
       alamat: "Jl. Merdeka 10",
       paketNama: "Paket Mantap",
       paketSpeed: 50,
-      paketHarga: 220000,
       tanggalPasang: "2026-11-01",
       catatan: "pagar hijau",
     });
 
     expect(message).toContain("Nama: Budi");
-    expect(message).toContain("Paket: Paket Mantap 50 Mbps (Rp220.000/bulan)");
+    expect(message).toContain("Paket: Paket Mantap 50 Mbps");
     expect(message).toContain("Rencana tanggal pasang: 2026-11-01");
     expect(message).toContain("Catatan: pagar hijau");
   });

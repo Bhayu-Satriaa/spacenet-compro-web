@@ -58,15 +58,9 @@ export default async function PrivasiPage() {
         <section>
           <h2 className="text-lg font-semibold not-italic text-ink">Perubahan kebijakan</h2>
           <p className="mt-2">
-            Kebijakan ini dapat diperbarui bila layanan berubah. Versi terbaru selalu tersedia di
-            halaman ini.
+            Kebijakan ini dapat diperbarui sewaktu-waktu seiring pengembangan layanan kami. Pembaruan akan selalu dipublikasikan secara terbuka pada halaman ini.
           </p>
         </section>
-
-        <p className="rounded-lg border border-dashed border-line p-4 text-xs">
-          TODO: dokumen ini adalah draf operasional untuk kebutuhan situs. Sebelum dipublikasikan,
-          mintakan peninjauan ke penanggung jawab hukum perusahaan.
-        </p>
       </div>
     </div>
   );

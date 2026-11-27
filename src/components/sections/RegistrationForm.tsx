@@ -119,11 +119,11 @@ export function RegistrationForm({ packages, defaultPackageId }: RegistrationFor
           id="ringkasan-galat"
           tabIndex={-1}
           role="alert"
-          aria-labelledby="ringkasan-galat"
+          aria-labelledby="ringkasan-galat-judul"
           className="rounded border border-red-300 bg-red-50 px-4 py-3 outline-none dark:border-red-900 dark:bg-red-950"
         >
           <h2
-            id="ringkasan-galat"
+            id="ringkasan-galat-judul"
             className="text-sm font-semibold not-italic text-red-800 dark:text-red-100"
           >
             Ada {summary.length} isian yang perlu diperbaiki
@@ -200,7 +200,7 @@ export function RegistrationForm({ packages, defaultPackageId }: RegistrationFor
         <option value="">Pilih paket</option>
         {packages.map((pkg) => (
           <option key={pkg.id} value={pkg.id}>
-            {pkg.name} — {pkg.speedMbps} Mbps — Rp{pkg.pricePerMonth.toLocaleString("id-ID")}/bulan
+            {pkg.name} — {pkg.speedMbps} Mbps
           </option>
         ))}
       </SelectField>
@@ -266,8 +266,7 @@ export function RegistrationForm({ packages, defaultPackageId }: RegistrationFor
           {isSubmitting ? "Memproses..." : "Kirim ke WhatsApp"}
         </Button>
         <p className="text-xs leading-relaxed text-muted">
-          Pendaftaran dikirim lewat WhatsApp ke admin SpaceNet. Data belum disimpan di database pada
-          tahap ini.
+          Pendaftaran tersimpan otomatis dan diteruskan ke WhatsApp admin SpaceNet untuk konfirmasi jadwal pemasangan.
         </p>
       </div>
 

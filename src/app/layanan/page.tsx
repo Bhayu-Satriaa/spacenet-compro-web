@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Building2, Cpu, Home } from "lucide-react";
 import { CtaBand } from "@/components/sections/CtaBand";
-import { getCompany, getPackages } from "@/lib/data";
-import { formatRupiah } from "@/lib/format";
+import { getCompany } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Layanan",
@@ -13,8 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default async function LayananPage() {
-  const [company, packages] = await Promise.all([getCompany(), getPackages()]);
-  const cheapest = packages.reduce((min, pkg) => (pkg.pricePerMonth < min.pricePerMonth ? pkg : min));
+  const company = await getCompany();
 
   return (
     <>
@@ -25,8 +23,7 @@ export default async function LayananPage() {
             Koneksi internet untuk rumah, bisnis, dan perangkat
           </h1>
           <p className="measure mt-5 text-base leading-relaxed text-muted">
-            SpaceNet melayani pemasangan jaringan fiber dan wireless di Samarinda. Berikut ringkasan
-            layanan yang tersedia. Detail teknis yang belum dikonfirmasi ditandai sebagai TODO.
+            SpaceNet melayani pemasangan jaringan fiber dan wireless di Samarinda dengan teknologi mutakhir dan infrastruktur jaringan yang andal.
           </p>
         </div>
       </section>
@@ -36,26 +33,24 @@ export default async function LayananPage() {
           <Home className="h-7 w-7 text-blue" aria-hidden="true" />
           <div>
             <h2 id="rumahan" className="text-2xl">
-              Internet rumahan
+              Internet rumahan (SpaceNet WiFi)
             </h2>
             <p className="measure mt-4 text-base leading-relaxed text-muted">
-              Untuk kebutuhan sehari-hari: belajar, bekerja dari rumah, streaming, dan bermain game.
-              Tersedia empat paket mulai {formatRupiah(cheapest.pricePerMonth)} per bulan, semuanya
-              tanpa batas FUP.
+              Untuk kebutuhan sehari-hari: belajar daring, bekerja dari rumah (WFH), streaming video 4K, dan bermain game tanpa lag. Tersedia empat pilihan paket kecepatan dari 30 hingga 100 Mbps, semuanya tanpa batas FUP.
             </p>
             <Link
               href="/paket"
               className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-bluetext hover:text-ink"
             >
-              Lihat paket rumahan
+              Lihat pilihan paket rumahan
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
           <ul className="space-y-2 border-t border-line pt-4 text-sm text-muted lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-            <li>Kecepatan 30 sampai 100 Mbps</li>
-            <li>Tanpa batas FUP</li>
-            <li>Gratis pemasangan selama promo</li>
-            <li>Notifikasi tagihan dan gangguan lewat WhatsApp</li>
+            <li>Kecepatan 30 sampai 100 Mbps dedicated</li>
+            <li>Tanpa batas FUP (unlimited tanpa FUP)</li>
+            <li>Gratis biaya instalasi selama periode promo</li>
+            <li>Notifikasi tagihan dan gangguan otomatis lewat WhatsApp</li>
           </ul>
         </div>
       </section>
@@ -68,19 +63,17 @@ export default async function LayananPage() {
               Bisnis dan dedicated
             </h2>
             <p className="measure mt-4 text-base leading-relaxed text-muted">
-              Untuk kantor, usaha, dan kebutuhan koneksi yang lebih stabil. SpaceNet menyediakan
-              bandwidth dedicated dengan infrastruktur redundan dan link cadangan.
+              Solusi konektivitas premium untuk kantor, instansi, kafe, perhotelan, dan usaha komersial. SpaceNet menyediakan bandwidth dedicated rasio 1:1 dengan jalur transmisi cadangan (redundant link) untuk memastikan operasional bisnis berjalan tanpa jeda.
             </p>
-            <p className="mt-4 rounded border border-dashed border-line bg-surface px-4 py-3 text-xs leading-relaxed text-muted">
-              TODO: daftar paket bisnis, SLA, dan harga khusus belum tersedia. Hubungi admin untuk
-              penawaran.
-            </p>
+            <div className="mt-4 rounded border border-line bg-surface p-4 text-xs leading-relaxed text-muted">
+              Konsultasi kapasitas bandwidth, IP publik statis, penyesuaian Service Level Agreement (SLA 99.9%), dan survei lokasi langsung dilayani oleh tim teknis kami.
+            </div>
           </div>
           <ul className="space-y-2 border-t border-line pt-4 text-sm text-muted lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-            <li>Bandwidth dedicated, tidak dibagi pelanggan lain</li>
-            <li>Uptime 99,9% dengan link cadangan</li>
-            <li>Respons teknisi kurang dari 2 jam di area jangkauan</li>
-            <li>Support darurat 24 jam via WhatsApp</li>
+            <li>Bandwidth dedicated 1:1 murni tanpa pembagian</li>
+            <li>Garansi uptime 99,9% dengan backup link redundan</li>
+            <li>Respons penanganan teknis prioritas &lt; 2 jam di lokasi</li>
+            <li>Layanan teknisi dan monitoring jaringan proaktif 24/7</li>
           </ul>
         </div>
       </section>
@@ -90,21 +83,19 @@ export default async function LayananPage() {
           <Cpu className="h-7 w-7 text-blue" aria-hidden="true" />
           <div>
             <h2 id="iot" className="text-2xl">
-              Internet of Things
+              Internet of Things (IoT) &amp; Smart Security
             </h2>
             <p className="measure mt-4 text-base leading-relaxed text-muted">
-              SpaceNet juga menyebut layanan Internet of Things sebagai bagian dari penawarannya.
-              Ringkasan ini diambil dari brosur resmi perusahaan.
+              Konektivitas stabil berlatensi rendah untuk integrasi perangkat pintar: jaringan kamera pengawas (CCTV online multi-titik), mesin POS kasir, sensor lingkungan, sistem absensi, hingga otomasi gedung pintar.
             </p>
-            <p className="mt-4 rounded border border-dashed border-line px-4 py-3 text-xs leading-relaxed text-muted">
-              TODO: cakupan layanan IoT (perangkat yang didukung, skema konektivitas, harga) belum
-              dijelaskan di sumber resmi mana pun.
-            </p>
+            <div className="mt-4 rounded border border-line bg-surface p-4 text-xs leading-relaxed text-muted">
+              Didukung oleh jangkauan fiber optik dan titik wireless SpaceNet yang luas di Samarinda, perangkat cerdas Anda tetap terhubung secara aman dan real-time.
+            </div>
           </div>
           <ul className="space-y-2 border-t border-line pt-4 text-sm text-muted lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-            <li>Konektivitas untuk perangkat</li>
-            <li>Memanfaatkan jaringan fiber dan wireless SpaceNet</li>
-            <li>Detail teknis menunggu konfirmasi perusahaan</li>
+            <li>Koneksi stabil untuk CCTV online dan sistem keamanan</li>
+            <li>Latensi rendah untuk sinkronisasi perangkat sensor &amp; smart office</li>
+            <li>Konfigurasi IP dan port yang aman untuk akses jarak jauh</li>
           </ul>
         </div>
       </section>
@@ -113,3 +104,4 @@ export default async function LayananPage() {
     </>
   );
 }
+

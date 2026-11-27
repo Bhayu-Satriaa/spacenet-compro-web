@@ -128,7 +128,7 @@ function GroupMarker({ group }: { group: Group }) {
           Kel. {item.area.kelurahan}, Kec. {item.area.kecamatan}
         </strong>
         <br />
-        Status contoh: {labels[item.area.status]}
+        Status: {labels[item.area.status]}
       </Popup>
     </Marker>
   );

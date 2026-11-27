@@ -70,10 +70,15 @@ Itu titik sambung untuk `POST /api/registrations` di tahap berikutnya.
 
 ## Mematikan banner promo
 
-Cukup ubah satu nilai di `src/data/promo.ts`:
+Strip promo di atas header dikendalikan `banner`, promo itu sendiri oleh `active`
+(di `src/data/promo.ts`):
 
 ```ts
-export const promo: Promo = { active: false, ... };
+export const promo: Promo = {
+  active: true,   // promo berlaku? memengaruhi hero & benefit paket
+  banner: false,  // tampilkan strip di atas header? (sekarang dimatikan)
+  ...
+};
 ```
 
 Efeknya (sudah diuji): banner hilang, kalimat promo di hero hilang, dan poin "Gratis pemasangan"

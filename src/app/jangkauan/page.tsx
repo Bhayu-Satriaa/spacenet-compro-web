@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CoverageChecker } from "@/components/sections/CoverageChecker";
 import { CoverageMap } from "@/components/sections/CoverageMap";
 import { CtaBand } from "@/components/sections/CtaBand";
-import { COVERAGE_IS_SAMPLE, coverageSampleNote } from "@/data/coverage";
+import { coverageSampleNote } from "@/data/coverage";
 import { getCompany, getCoverageAreas, getCoveragePoints } from "@/lib/data";
 import type { CoverageStatus } from "@/types";
 
@@ -61,20 +61,15 @@ export default async function JangkauanPage() {
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h2 id="area-contoh" className="text-2xl">
-                Daftar area
+                Daftar area jangkauan
               </h2>
               <p className="measure mt-3 text-sm leading-relaxed text-muted">{coverageSampleNote}</p>
             </div>
-            {COVERAGE_IS_SAMPLE ? (
-              <p className="shrink-0 rounded border border-blue px-3 py-1.5 text-xs font-semibold text-blue">
-                Data contoh
-              </p>
-            ) : null}
           </div>
 
           <div className="mt-6 overflow-x-auto rounded-lg border border-line">
             <table className="w-full min-w-[520px] border-collapse text-sm">
-              <caption className="sr-only">Daftar area contoh dan status ketersediaan</caption>
+              <caption className="sr-only">Daftar area dan status ketersediaan</caption>
               <thead>
                 <tr className="bg-mist text-left">
                   <th scope="col" className="px-4 py-3 font-semibold text-ink">

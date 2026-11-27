@@ -76,7 +76,14 @@ export default async function DaftarPage({ searchParams }: PageProps) {
               <p className="rounded-lg border border-dashed border-line p-4 text-xs leading-relaxed text-muted">
                 {coverageSampleNote}
               </p>
-            ) : null}
+            ) : (
+              <div className="rounded-lg border border-line bg-surface p-5">
+                <h2 className="text-base font-semibold not-italic text-ink">Informasi Pemasangan</h2>
+                <p className="mt-2 text-sm leading-relaxed text-muted">
+                  Setelah formulir dikirim, teknisi SpaceNet akan memverifikasi jarak tarikan kabel dari Distribution Point (ODP) terdekat ke rumah Anda.
+                </p>
+              </div>
+            )}
           </aside>
         </div>
       </section>

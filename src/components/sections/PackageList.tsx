@@ -1,6 +1,5 @@
 import { Check } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
-import { formatRupiah } from "@/lib/format";
 import { buildSubscribeUrl } from "@/lib/whatsapp";
 import type { Package } from "@/types";
 
@@ -39,11 +38,11 @@ export function PackageList({ packages }: PackageListProps) {
             <span className="text-sm font-medium text-muted">Mbps</span>
           </p>
 
-          <p className="mt-2 text-sm text-muted">
-            <span className="font-heading text-xl font-bold italic tabular-nums text-ink">
-              {formatRupiah(pkg.pricePerMonth)}
-            </span>
-            /bulan
+          <p className="mt-2 text-xs font-medium text-bluetext">
+            {pkg.idealFor}
+          </p>
+          <p className="mt-0.5 text-xs text-muted">
+            Info tarif &amp; promo via chat admin
           </p>
 
           <ul className="mt-4 flex-1 space-y-2 border-t border-line pt-4 text-sm">
@@ -70,3 +69,4 @@ export function PackageList({ packages }: PackageListProps) {
     </ul>
   );
 }
+

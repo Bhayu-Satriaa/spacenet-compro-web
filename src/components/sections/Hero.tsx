@@ -1,4 +1,4 @@
-import { ArrowRight, MapPin, Rocket } from "lucide-react";
+import { ArrowRight, Rocket } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 
 type HeroProps = {
@@ -11,13 +11,8 @@ export function Hero({ promoActive, promoNote }: HeroProps) {
     <section className="relative overflow-hidden border-b border-line">
       <div className="wrap grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-[1.1fr_0.9fr] lg:py-24">
         <div>
-          <p className="inline-flex items-center gap-2 rounded border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-muted">
-            <MapPin className="h-3.5 w-3.5 text-blue" aria-hidden="true" />
-            Samarinda, Kalimantan Timur
-          </p>
-
           <h1 className="mt-5 text-3xl leading-[1.15] sm:text-4xl lg:text-5xl">
-            Internet fiber dan wireless untuk rumah dan bisnis di Samarinda
+            Internet fiber dan wireless untuk rumah dan bisnis di Indonesia
           </h1>
 
           <p className="measure mt-5 text-base leading-relaxed text-muted sm:text-lg">
@@ -38,8 +33,8 @@ export function Hero({ promoActive, promoNote }: HeroProps) {
 
           <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-line pt-6 text-sm sm:grid-cols-3">
             <div>
-              <dt className="text-muted">Paket mulai</dt>
-              <dd className="mt-1 font-heading text-lg font-bold italic text-ink">Rp170.000</dd>
+              <dt className="text-muted">Kuota</dt>
+              <dd className="mt-1 font-heading text-lg font-bold italic text-ink">Tanpa batas FUP</dd>
             </div>
             <div>
               <dt className="text-muted">Kecepatan</dt>

@@ -4,7 +4,9 @@ export type Package = {
   id: PackageId;
   name: string;
   speedMbps: number;
+  /** Disimpan untuk kebutuhan internal admin & Chatbot; tidak ditampilkan di UI publik. */
   pricePerMonth: number;
+  idealFor: string;
   highlight?: boolean;
   badge?: string;
   features: string[];
@@ -12,6 +14,8 @@ export type Package = {
 
 export type Promo = {
   active: boolean;
+  /** Tampilkan strip promo di atas header? Bisa dimatikan tanpa mematikan promo. */
+  banner: boolean;
   label: string;
   note: string;
 };
@@ -26,6 +30,20 @@ export type Company = {
   hours: string;
   emergencySupport: string;
   email: string | null;
+};
+
+export type CompanyMilestone = {
+  period: string;
+  title: string;
+  description: string;
+};
+
+export type CompanyProfile = {
+  vision: string;
+  missions: string[];
+  history: string[];
+  milestones: CompanyMilestone[];
+  operationalHighlights: { id: string; title: string; description: string }[];
 };
 
 export type CoverageStatus = "aktif" | "perluasan" | "antrian";
@@ -73,3 +91,4 @@ export type TrustPoint = {
   description: string;
   needsAsset?: boolean;
 };
+

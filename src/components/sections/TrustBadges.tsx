@@ -27,20 +27,13 @@ export function TrustBadges({ points }: TrustBadgesProps) {
               <div>
                 <h3 className="text-base font-semibold not-italic text-ink">{point.title}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted">{point.description}</p>
-                {point.needsAsset ? (
-                  <p className="mt-2 text-xs text-muted">
-                    TODO: logo resmi APJII belum tersedia dan akan ditambahkan setelah file diberikan
-                    pemilik.
-                  </p>
-                ) : null}
               </div>
             </li>
           ))}
         </ul>
 
         <p className="mt-6 text-xs text-muted">
-          Logo klien atau mitra belum ditampilkan karena belum ada daftar resmi yang boleh
-          dipublikasikan.
+          Seluruh infrastruktur dan alokasi IP didistribusikan langsung melalui jaringan resmi PT. Space Network Mediatama.
         </p>
       </div>
     </section>

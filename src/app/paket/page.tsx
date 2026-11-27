@@ -6,9 +6,9 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { getCompany, getFaqItems, getPackages, getPromo } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Paket dan Harga",
+  title: "Paket Internet",
   description:
-    "Empat paket internet SpaceNet di Samarinda: 30, 50, 75, dan 100 Mbps. Harga mulai Rp170.000 per bulan, tanpa batas FUP, gratis pemasangan selama promo.",
+    "Empat pilihan paket internet SpaceNet di Samarinda: 30, 50, 75, dan 100 Mbps. Tanpa batas FUP, koneksi stabil, dan gratis pemasangan selama promo.",
   alternates: { canonical: "/paket" },
 };
 
@@ -21,20 +21,20 @@ export default async function PaketPage() {
   ]);
 
   const paketFaq = faqItems.filter((item) =>
-    ["biaya-pemasangan", "ppn", "kontrak", "upload"].includes(item.id),
+    ["biaya-pemasangan", "harga-paket", "ppn", "kontrak", "upload"].includes(item.id),
   );
 
   return (
     <>
       <section className="border-b border-line">
         <div className="wrap py-12 sm:py-16">
-          <p className="text-sm font-semibold text-bluetext">Paket dan harga</p>
+          <p className="text-sm font-semibold text-bluetext">Paket internet</p>
           <h1 className="mt-3 max-w-3xl text-3xl sm:text-4xl">
             Empat paket internet untuk rumah dan bisnis
           </h1>
           <p className="measure mt-5 text-base leading-relaxed text-muted">
-            Semua paket memiliki harga bulanan tetap, tanpa batas FUP, dan gratis pemasangan selama{" "}
-            {promoData.label.toLowerCase()}. Harga di bawah sesuai brosur promo terbaru.
+            Semua paket memiliki performa dedicated, tanpa batas FUP
+            {promoData.active ? `, dan gratis pemasangan selama ${promoData.label.toLowerCase()}` : ""}.
           </p>
         </div>
       </section>

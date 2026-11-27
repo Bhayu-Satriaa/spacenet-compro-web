@@ -40,7 +40,7 @@ export type RegistrationMessageInput = {
   alamat: string;
   paketNama: string;
   paketSpeed: number;
-  paketHarga: number;
+  paketHarga?: number;
   tanggalPasang?: string;
   catatan?: string;
 };
@@ -52,7 +52,9 @@ export function buildRegistrationMessage(input: RegistrationMessageInput): strin
     `Nama: ${sanitizeForMessage(input.nama, 80)}`,
     `WhatsApp: ${sanitizeForMessage(input.whatsapp, 20)}`,
     `Alamat pemasangan: ${sanitizeForMessage(input.alamat, 240)}`,
-    `Paket: ${input.paketNama} ${input.paketSpeed} Mbps (${formatRupiah(input.paketHarga)}/bulan)`,
+    input.paketHarga
+      ? `Paket: ${input.paketNama} ${input.paketSpeed} Mbps (${formatRupiah(input.paketHarga)}/bulan)`
+      : `Paket: ${input.paketNama} ${input.paketSpeed} Mbps`,
   ];
 
   const tanggal = input.tanggalPasang ? sanitizeForMessage(input.tanggalPasang, 20) : "";
@@ -64,6 +66,7 @@ export function buildRegistrationMessage(input: RegistrationMessageInput): strin
   lines.push("", "Mohon informasi ketersediaan jaringan di alamat saya. Terima kasih.");
   return lines.join("\n");
 }
+
 
 export function buildCoverageMessage(kelurahan: string, kecamatan: string): string {
   const k = sanitizeForMessage(kelurahan, 80);

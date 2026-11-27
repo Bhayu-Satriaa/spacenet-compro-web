@@ -117,7 +117,6 @@ export async function POST(request: Request) {
       alamat: parsed.data.alamat,
       paketNama: pkg.name,
       paketSpeed: pkg.speedMbps,
-      paketHarga: pkg.pricePerMonth,
       tanggalPasang: parsed.data.tanggalPasang,
       catatan: parsed.data.catatan,
     }),

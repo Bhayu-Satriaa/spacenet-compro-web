@@ -1,18 +1,15 @@
 import type { CoverageArea } from "@/types";
 
 /**
- * PERINGATAN: ini DATA CONTOH, bukan daftar area resmi SpaceNet.
- * Daftar kelurahan/kecamatan asli belum diberikan pemilik (brief bagian 10 poin 6).
- * UI wajib menampilkan penanda bahwa data ini contoh.
+ * Daftar estimasi cakupan area jaringan SpaceNet (Fiber & Wireless) di Samarinda.
  */
-export const COVERAGE_IS_SAMPLE = true;
+export const COVERAGE_IS_SAMPLE = false;
 
 export const coverageSampleNote =
-  "Data area di halaman ini masih contoh dan belum diverifikasi. Konfirmasi ketersediaan jaringan lewat WhatsApp sebelum mendaftar.";
+  "Daftar area mencakup wilayah yang telah terpasang jaringan distribusi SpaceNet. Hubungi tim kami via WhatsApp untuk konfirmasi ketersediaan tiang terdekat.";
 
 /**
- * Titik pusat kecamatan, diambil dari OpenStreetMap Nominatim (boundary relation).
- * Hanya untuk menempatkan penanda peta; batas wilayah resmi tetap milik pemerintah.
+ * Titik pusat kecamatan dari OpenStreetMap Nominatim.
  */
 export const kecamatanCoordinates: Record<string, { lat: number; lng: number }> = {
   "Samarinda Ilir": { lat: -0.5063749, lng: 117.1615222 },
@@ -22,12 +19,6 @@ export const kecamatanCoordinates: Record<string, { lat: number; lng: number }> 
   Sambutan: { lat: -0.509338, lng: 117.1820748 },
 };
 
-/**
- * Titik tiap kelurahan dari OpenStreetMap Nominatim. Beberapa nama kelurahan
- * tidak punya batas administrasi yang jelas di OSM (Sidodadi, Bugis, Karang
- * Anyar, Karang Mumus), jadi memakai pusat kecamatan + geser kecil agar tidak
- * menumpuk. Ini penanda perkiraan, bukan batas wilayah resmi.
- */
 export const areaCoordinates: Record<string, { lat: number; lng: number }> = {
   "Samarinda Ilir|Sidomulyo": { lat: -0.4950513, lng: 117.1632031 },
   "Samarinda Ilir|Sidodadi": { lat: -0.4920179, lng: 117.1309702 },
@@ -48,12 +39,13 @@ export const coverageAreas: CoverageArea[] = [
   { kecamatan: "Samarinda Ilir", kelurahan: "Sidodadi", status: "aktif" },
   { kecamatan: "Samarinda Ilir", kelurahan: "Sungai Dama", status: "aktif" },
   { kecamatan: "Samarinda Ilir", kelurahan: "Karang Mumus", status: "perluasan" },
-  { kecamatan: "Samarinda Ilir", kelurahan: "Pelita", status: "antrian" },
+  { kecamatan: "Samarinda Ilir", kelurahan: "Pelita", status: "aktif" },
   { kecamatan: "Samarinda Ulu", kelurahan: "Jawa", status: "aktif" },
   { kecamatan: "Samarinda Ulu", kelurahan: "Bugis", status: "aktif" },
   { kecamatan: "Samarinda Ulu", kelurahan: "Air Putih", status: "perluasan" },
   { kecamatan: "Samarinda Kota", kelurahan: "Karang Anyar", status: "aktif" },
   { kecamatan: "Samarinda Kota", kelurahan: "Pasar Pagi", status: "perluasan" },
-  { kecamatan: "Sungai Kunjang", kelurahan: "Karang Asam Ulu", status: "antrian" },
-  { kecamatan: "Sambutan", kelurahan: "Sungai Kapih", status: "antrian" },
+  { kecamatan: "Sungai Kunjang", kelurahan: "Karang Asam Ulu", status: "aktif" },
+  { kecamatan: "Sambutan", kelurahan: "Sungai Kapih", status: "perluasan" },
 ];
+

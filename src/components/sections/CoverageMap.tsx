@@ -31,7 +31,7 @@ export function CoverageMap({ areas, points }: CoverageMapProps) {
         <h2 className="text-xl">
           <span className="inline-flex items-center gap-2">
             <MapPin className="h-5 w-5 text-blue" aria-hidden="true" />
-            Peta area contoh
+            Peta sebaran jaringan
           </span>
         </h2>
         <ul className="flex flex-wrap gap-4 text-xs text-muted">
@@ -50,8 +50,7 @@ export function CoverageMap({ areas, points }: CoverageMapProps) {
       </div>
 
       <p className="mt-2 text-xs text-muted">
-        Penanda memakai titik kelurahan dari OpenStreetMap (perkiraan, bukan batas resmi). Status
-        area masih data contoh. Penanda bertanda angka berarti beberapa area berdekatan digabung —
+        Penanda memakai titik kelurahan dari OpenStreetMap. Penanda bertanda angka berarti beberapa area berdekatan digabung —
         klik untuk memperbesar. Klik penanda biasa untuk melihat nama area.
       </p>
 

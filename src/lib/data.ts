@@ -1,4 +1,4 @@
-import { company, socialLinks, trustPoints, valuePoints, whyPoints } from "@/data/company";
+import { company, companyProfile, socialLinks, trustPoints, valuePoints, whyPoints } from "@/data/company";
 import { areaCoordinates, coverageAreas, kecamatanCoordinates } from "@/data/coverage";
 import { galleryItems, type GalleryItem } from "@/data/gallery";
 import { faqItems } from "@/data/faq";
@@ -7,6 +7,7 @@ import { promo } from "@/data/promo";
 import { buildRegistrationMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
 import type {
   Company,
+  CompanyProfile,
   CoverageArea,
   CoverageResult,
   FaqItem,
@@ -54,6 +55,10 @@ export async function getPromo(): Promise<Promo> {
 
 export async function getCompany(): Promise<Company> {
   return company;
+}
+
+export async function getCompanyProfile(): Promise<CompanyProfile> {
+  return companyProfile;
 }
 
 export async function getSocialLinks(): Promise<{ label: string; href: string }[]> {
@@ -170,7 +175,6 @@ export async function submitRegistration(
     alamat: input.alamat,
     paketNama: pkg.name,
     paketSpeed: pkg.speedMbps,
-    paketHarga: pkg.pricePerMonth,
     tanggalPasang: input.tanggalPasang,
     catatan: input.catatan,
   });
@@ -191,3 +195,4 @@ export async function submitRegistration(
     return { whatsappUrl: fallbackUrl, saved: false };
   }
 }
+

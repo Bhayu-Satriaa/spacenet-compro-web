@@ -1,4 +1,3 @@
-import { formatRupiah } from "@/lib/format";
 import type { Package } from "@/types";
 
 type PackageComparisonProps = {
@@ -10,12 +9,12 @@ export function PackageComparison({ packages }: PackageComparisonProps) {
 
   return (
     <div>
-      {/* Mobile: hanya baris pembeda (nama, kecepatan, harga) — tanpa mengulang benefit */}
+      {/* Mobile: hanya baris pembeda (nama, kecepatan, peruntukan) */}
       <div className="md:hidden">
         <div className="overflow-hidden rounded-t-lg border border-line">
           <table className="w-full border-collapse text-sm">
             <caption className="sr-only">
-              Perbandingan kecepatan dan harga paket SpaceNet
+              Perbandingan kecepatan dan paket SpaceNet
             </caption>
             <thead>
               <tr className="bg-mist text-left">
@@ -26,7 +25,7 @@ export function PackageComparison({ packages }: PackageComparisonProps) {
                   Kecepatan
                 </th>
                 <th scope="col" className="px-3 py-2.5 font-semibold text-ink">
-                  Harga
+                  Peruntukan
                 </th>
               </tr>
             </thead>
@@ -37,8 +36,8 @@ export function PackageComparison({ packages }: PackageComparisonProps) {
                     {pkg.name}
                   </th>
                   <td className="px-3 py-2.5 text-muted">{pkg.speedMbps} Mbps</td>
-                  <td className="px-3 py-2.5 font-semibold tabular-nums text-ink">
-                    {formatRupiah(pkg.pricePerMonth)}
+                  <td className="px-3 py-2.5 text-xs text-muted">
+                    {pkg.idealFor}
                   </td>
                 </tr>
               ))}
@@ -90,11 +89,11 @@ export function PackageComparison({ packages }: PackageComparisonProps) {
             </tr>
             <tr>
               <th scope="row" className="px-4 py-3 text-left font-medium text-muted">
-                Harga per bulan
+                Rekomendasi
               </th>
               {packages.map((pkg) => (
-                <td key={pkg.id} className="px-4 py-3 font-semibold text-ink">
-                  {formatRupiah(pkg.pricePerMonth)}
+                <td key={pkg.id} className="px-4 py-3 text-xs text-muted">
+                  {pkg.idealFor}
                 </td>
               ))}
             </tr>
@@ -115,9 +114,9 @@ export function PackageComparison({ packages }: PackageComparisonProps) {
       </div>
 
       <p className="mt-3 text-xs text-muted">
-        Kecepatan dan harga di atas sesuai brosur promo. Ketersediaan paket dikonfirmasi admin lewat
-        WhatsApp.
+        Informasi detail tarif paket, promo pemasangan, dan ketersediaan titik tiang dikonfirmasi langsung oleh tim admin SpaceNet.
       </p>
     </div>
   );
 }
+

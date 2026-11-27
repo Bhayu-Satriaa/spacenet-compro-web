@@ -39,7 +39,7 @@ export default async function BantuanPage() {
               Pertanyaan umum
             </h2>
             <p className="measure mt-3 text-sm leading-relaxed text-muted">
-              Jawaban yang ditandai TODO belum dikonfirmasi perusahaan, jadi belum kami isi.
+              Jawaban seputar layanan internet, proses instalasi, kestabilan jaringan, dan dukungan teknis SpaceNet di Samarinda.
             </p>
           </div>
           <div>

@@ -117,7 +117,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           Lewati ke konten utama
         </a>
 
-        {promoData.active ? (
+        {promoData.active && promoData.banner ? (
           <PromoBanner label={promoData.label} note={promoData.note} />
         ) : null}
 

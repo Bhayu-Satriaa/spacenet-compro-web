@@ -22,7 +22,7 @@ export function Accordion({ items }: AccordionProps) {
       {items.map((item) => {
         const open = openIds.includes(item.id);
         return (
-          <div key={item.id}>
+          <div key={item.id} className="group">
             <h3>
               <button
                 type="button"
@@ -30,12 +30,14 @@ export function Accordion({ items }: AccordionProps) {
                 aria-expanded={open}
                 aria-controls={`faq-panel-${item.id}`}
                 id={`faq-button-${item.id}`}
-                className="flex w-full items-start justify-between gap-4 py-4 text-left"
+                className="flex w-full items-start justify-between gap-4 py-4 text-left transition-colors duration-200 hover:text-blue"
               >
-                <span className="text-base font-semibold not-italic text-ink">{item.question}</span>
+                <span className="text-base font-semibold not-italic text-ink group-hover:text-blue">
+                  {item.question}
+                </span>
                 <ChevronDown
-                  className={`mt-0.5 h-5 w-5 shrink-0 text-muted transition-transform ${
-                    open ? "rotate-180" : ""
+                  className={`mt-0.5 h-5 w-5 shrink-0 text-muted transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    open ? "rotate-180 text-blue" : ""
                   }`}
                   aria-hidden="true"
                 />
@@ -45,10 +47,17 @@ export function Accordion({ items }: AccordionProps) {
               id={`faq-panel-${item.id}`}
               role="region"
               aria-labelledby={`faq-button-${item.id}`}
-              hidden={!open}
-              className="pb-4"
+              aria-hidden={!open}
+              inert={!open || undefined}
+              className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+              }`}
             >
-              <p className="measure text-sm leading-relaxed text-muted">{item.answer}</p>
+              <div className="overflow-hidden">
+                <p className="measure pb-4 pt-1 text-sm leading-relaxed text-muted">
+                  {item.answer}
+                </p>
+              </div>
             </div>
           </div>
         );
@@ -56,3 +65,4 @@ export function Accordion({ items }: AccordionProps) {
     </div>
   );
 }
+

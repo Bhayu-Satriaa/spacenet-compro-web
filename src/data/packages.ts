@@ -1,16 +1,15 @@
 import type { Package } from "@/types";
 
 /**
- * Sumber: brosur "Spesial Promo Akhir Tahun" (brief bagian 5).
- * Jangan menambah PPN, masa kontrak, atau upload speed: tidak ada di brosur.
+ * Pilihan paket internet SpaceNet Samarinda.
+ * Harga per bulan tetap disimpan di layer data untuk kebutuhan chatbot & internal.
  */
-/** Poin yang selalu berlaku (brosur). */
-const brochureFeatures = [
+const standardFeatures = [
   "Internet cepat dan stabil",
-  "Harga murah dan terjangkau",
+  "Dedicated bandwidth (tidak dibagi)",
   "Tanpa batas FUP",
-  "Pemasangan mudah",
-  "Terjangkau di wilayah Anda",
+  "Pemasangan mudah dan rapi",
+  "Support teknis responsif 24/7",
 ];
 
 /** Poin promosi: hanya ditampilkan selama promo.active bernilai true. */
@@ -22,31 +21,36 @@ export const packagesData: Package[] = [
     name: "Paket Hemat",
     speedMbps: 30,
     pricePerMonth: 170000,
-    features: brochureFeatures,
+    idealFor: "Browsing, media sosial, dan kebutuhan internet harian",
+    features: standardFeatures,
   },
   {
     id: "mantap",
     name: "Paket Mantap",
     speedMbps: 50,
     pricePerMonth: 220000,
+    idealFor: "Keluarga, streaming video Full HD/4K, dan kerja remote",
     highlight: true,
-    features: brochureFeatures,
+    features: standardFeatures,
   },
   {
     id: "ideal",
     name: "Paket Ideal",
     speedMbps: 75,
     pricePerMonth: 270000,
-    features: brochureFeatures,
+    idealFor: "Multi-perangkat, unduh file besar, dan smart home",
+    features: standardFeatures,
   },
   {
     id: "gamers",
     name: "Spesial Gamers",
     speedMbps: 100,
     pricePerMonth: 340000,
+    idealFor: "Gaming online latensi rendah, kreator konten, dan kantor kecil",
     badge: "Spesial Gamers",
-    features: brochureFeatures,
+    features: standardFeatures,
   },
 ];
 
 export const popularPackageId = "mantap";
+

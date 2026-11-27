@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/ui/Logo";
 import { navItems } from "@/lib/nav";
-import { formatRupiah } from "@/lib/format";
 import type { Company, Package } from "@/types";
 
 type FooterProps = {
@@ -53,7 +52,7 @@ export function Footer({ company, packages, socialLinks }: FooterProps) {
             {packages.map((pkg) => (
               <li key={pkg.id}>
                 <Link href={`/daftar?paket=${pkg.id}`} className="inline-block py-1 text-muted hover:text-blue">
-                  {pkg.name} — {pkg.speedMbps} Mbps — {formatRupiah(pkg.pricePerMonth)}
+                  {pkg.name} — {pkg.speedMbps} Mbps
                 </Link>
               </li>
             ))}
@@ -80,7 +79,17 @@ export function Footer({ company, packages, socialLinks }: FooterProps) {
               {company.phoneDisplay}
             </a>
           </p>
-          <p className="mt-1 text-sm text-muted">{company.hours}</p>
+          {company.email ? (
+            <p className="mt-1 text-sm text-muted">
+              Email:{" "}
+              <a
+                href={`mailto:${company.email}`}
+                className="font-medium text-ink hover:text-blue"
+              >
+                {company.email}
+              </a>
+            </p>
+          ) : null}
 
           {socialLinks.length > 0 ? (
             <ul className="mt-3 flex gap-3 text-sm">

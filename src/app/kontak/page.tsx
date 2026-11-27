@@ -81,10 +81,23 @@ export default async function KontakPage() {
               </div>
             </div>
 
-            {company.email === null ? (
-              <p className="rounded-lg border border-dashed border-line p-4 text-xs leading-relaxed text-muted">
-                TODO: alamat email resmi belum dikonfirmasi, jadi belum dicantumkan di halaman ini.
-              </p>
+            {company.email ? (
+              <div className="rounded-lg border border-line bg-surface p-5">
+                <div className="flex items-start gap-3">
+                  <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center text-blue font-bold">@</div>
+                  <div>
+                    <h2 className="text-base font-semibold not-italic text-ink">Email resmi</h2>
+                    <p className="mt-2 text-sm text-muted">
+                      <a href={`mailto:${company.email}`} className="font-medium text-ink hover:text-blue">
+                        {company.email}
+                      </a>
+                    </p>
+                    <p className="mt-1 text-xs text-muted">
+                      Untuk korespondensi penawaran korporat dan kerja sama bisnis.
+                    </p>
+                  </div>
+                </div>
+              </div>
             ) : null}
           </div>
 

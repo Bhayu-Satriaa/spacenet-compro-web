@@ -42,7 +42,7 @@ export default async function HomePage() {
                 Pilih kecepatan yang sesuai kebutuhan Anda
               </h2>
               <p className="measure mt-4 text-base leading-relaxed text-muted">
-                Empat pilihan paket dengan harga bulanan tetap. Semua paket tanpa batas FUP
+                Empat pilihan paket dengan kecepatan tinggi dan performa stabil. Semua paket tanpa batas FUP
                 {promoData.active ? " dan gratis pemasangan selama periode promo" : ""}.
               </p>
             </div>
@@ -60,8 +60,7 @@ export default async function HomePage() {
           </div>
 
           <p className="mt-5 text-xs text-muted">
-            Harga sesuai brosur promo terbaru. Ketersediaan paket dan jadwal pemasangan dikonfirmasi
-            admin lewat WhatsApp.
+            Ketersediaan paket, survei lokasi, dan jadwal pemasangan dikonfirmasi langsung oleh admin SpaceNet lewat WhatsApp.
           </p>
         </div>
       </section>

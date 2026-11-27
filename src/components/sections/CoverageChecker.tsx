@@ -140,7 +140,7 @@ export function CoverageChecker({ note, variant = "compact" }: CoverageCheckerPr
 
                 {result.matchedArea ? (
                   <p className="mt-3 text-xs text-muted">
-                    Data contoh: Kel. {result.matchedArea.kelurahan}, Kec. {result.matchedArea.kecamatan} —{" "}
+                    Wilayah: Kel. {result.matchedArea.kelurahan}, Kec. {result.matchedArea.kecamatan} —{" "}
                     {result.status === "aktif"
                       ? "terjangkau"
                       : result.status === "perluasan"
@@ -150,7 +150,7 @@ export function CoverageChecker({ note, variant = "compact" }: CoverageCheckerPr
                   </p>
                 ) : (
                   <p className="mt-3 text-xs text-muted">
-                    Area tidak ditemukan pada data contoh, dianggap belum tersedia.
+                    Area Anda belum terdata aktif di sistem. Silakan hubungi admin untuk pemeriksaan jalur tiang.
                   </p>
                 )}
 
